@@ -1,0 +1,727 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-01T19:30:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "resources": [
+    {
+      "_id": "wrk_confeitaria_demanda",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Confeitaria Demanda - LP2",
+      "scope": "collection",
+      "description": "CRUDs de Categoria, Ingrediente e Produto (Spring Boot, porta 8084). Execute as pastas na ordem: 1 Categoria, 2 Ingrediente, 3 Produto."
+    },
+    {
+      "_id": "env_confeitaria_base",
+      "_type": "environment",
+      "parentId": "wrk_confeitaria_demanda",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8084",
+        "categoria_id": 1,
+        "ingrediente_id": 1,
+        "produto_id": 1
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "categoria_id",
+          "ingrediente_id",
+          "produto_id"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1764600000000
+    },
+    {
+      "_id": "fld_confeitaria_001",
+      "_type": "request_group",
+      "parentId": "wrk_confeitaria_demanda",
+      "name": "1 - Categoria",
+      "description": "CRUD de categoria (/categoria)",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1764599998000
+    },
+    {
+      "_id": "req_confeitaria_002",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "Cadastrar categoria (POST)",
+      "description": "Esperado: 200. Valida nome, descricao e margemLucro.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categoria",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599999900,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Bolos\",\n  \"descricao\": \"Bolos de aniversario e festas\",\n  \"margemLucro\": 45.5\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_003",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "Listar categorias (GET)",
+      "description": "Esperado: 200 com pagina de categorias ativas.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categoria?page=0&size=10&sort=nome",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599999800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_004",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "Buscar categoria por id (GET)",
+      "description": "Esperado: 200. Ajuste categoria_id no ambiente.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categoria/{{ _.categoria_id }}",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599999700,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_005",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "Alterar categoria (PUT)",
+      "description": "Esperado: 200. Somente os campos enviados sao alterados.",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/categoria",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599999600,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": {{ _.categoria_id }},\n  \"nome\": \"Bolos Artesanais\",\n  \"descricao\": \"Bolos decorados sob encomenda\",\n  \"margemLucro\": 50\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_006",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "Remover categoria (DELETE)",
+      "description": "Esperado: 200. Exclusao logica (ativo = false). Use por ultimo.",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/categoria/{{ _.categoria_id }}",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599999500,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_007",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "[Validacao] Sem nome e margem fora do intervalo",
+      "description": "Esperado: 400 com lista de campo/mensagem.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categoria",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599999400,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"descricao\": \"teste\",\n  \"margemLucro\": 150\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_008",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "[Validacao] Margem de lucro ausente",
+      "description": "Esperado: 400 (a margem de lucro deve ser informada).",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categoria",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599999300,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Tortas\"\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_009",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "[Validacao] Nome duplicado",
+      "description": "Esperado: 409 se ja existir categoria com o nome 'Bolos'.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/categoria",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599999200,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Bolos\",\n  \"descricao\": \"repetida\",\n  \"margemLucro\": 30\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_010",
+      "_type": "request",
+      "parentId": "fld_confeitaria_001",
+      "name": "[Validacao] Buscar id inexistente",
+      "description": "Esperado: 404 (categoria nao encontrada).",
+      "method": "GET",
+      "url": "{{ _.base_url }}/categoria/99999",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599999100,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "fld_confeitaria_011",
+      "_type": "request_group",
+      "parentId": "wrk_confeitaria_demanda",
+      "name": "2 - Ingrediente",
+      "description": "CRUD de ingrediente (/ingrediente)",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1764599988000
+    },
+    {
+      "_id": "req_confeitaria_012",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "Cadastrar ingrediente (POST)",
+      "description": "Esperado: 200.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ingrediente",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599999000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Farinha de trigo\",\n  \"unidade\": \"kg\",\n  \"quantidade\": 20,\n  \"minimo\": 5,\n  \"custo\": 6.5,\n  \"validade\": \"2027-12-31\"\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_013",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "Listar ingredientes (GET)",
+      "description": "Esperado: 200 com pagina de ingredientes ativos.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ingrediente?page=0&size=10&sort=nome",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599998900,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_014",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "Buscar ingrediente por id (GET)",
+      "description": "Esperado: 200.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ingrediente/{{ _.ingrediente_id }}",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599998800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_015",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "Alterar ingrediente (PUT)",
+      "description": "Esperado: 200. Somente os campos enviados sao alterados.",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/ingrediente",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599998700,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": {{ _.ingrediente_id }},\n  \"quantidade\": 35,\n  \"custo\": 7.2\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_016",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "Remover ingrediente (DELETE)",
+      "description": "Esperado: 200. Exclusao logica. Use por ultimo.",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/ingrediente/{{ _.ingrediente_id }}",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599998600,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_017",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "[Validacao] Campos obrigatorios ausentes",
+      "description": "Esperado: 400 (nome, unidade, minimo, custo, validade e quantidade negativa).",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ingrediente",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599998500,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"unidade\": \"\",\n  \"quantidade\": -1\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_018",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "[Validacao] Custo negativo e validade no passado",
+      "description": "Esperado: 400 (custo negativo; validade passada).",
+      "method": "POST",
+      "url": "{{ _.base_url }}/ingrediente",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599998400,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Acucar\",\n  \"unidade\": \"kg\",\n  \"quantidade\": 10,\n  \"minimo\": 2,\n  \"custo\": -3,\n  \"validade\": \"2020-01-01\"\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_019",
+      "_type": "request",
+      "parentId": "fld_confeitaria_011",
+      "name": "[Validacao] Buscar id inexistente",
+      "description": "Esperado: 404.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/ingrediente/99999",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599998300,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "fld_confeitaria_020",
+      "_type": "request_group",
+      "parentId": "wrk_confeitaria_demanda",
+      "name": "3 - Produto",
+      "description": "CRUD de produto (/produto). Requer categoria e ingrediente ja cadastrados.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1764599979000
+    },
+    {
+      "_id": "req_confeitaria_021",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "Cadastrar produto (POST)",
+      "description": "Esperado: 200. Precisa de categoria e ingrediente ativos.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produto",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599998200,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"categoriaId\": {{ _.categoria_id }},\n  \"ingredientesIds\": [\n    {{ _.ingrediente_id }}\n  ],\n  \"nome\": \"Bolo de chocolate\",\n  \"descricao\": \"Bolo de chocolate com brigadeiro\",\n  \"preco\": 85.9,\n  \"tipo\": \"ENCOMENDA\",\n  \"estoquePronto\": 0,\n  \"antecedenciaDias\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_022",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "Listar produtos (GET)",
+      "description": "Esperado: 200 com categoria e nomes dos ingredientes.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produto?page=0&size=10&sort=nome",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599998100,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_023",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "Buscar produto por id (GET)",
+      "description": "Esperado: 200.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produto/{{ _.produto_id }}",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599998000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_024",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "Alterar produto (PUT)",
+      "description": "Esperado: 200. Categoria e ingredientes so mudam se enviados.",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/produto",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599997900,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": {{ _.produto_id }},\n  \"nome\": \"Bolo de chocolate belga\",\n  \"preco\": 99.9,\n  \"tipo\": \"PRONTA\",\n  \"estoquePronto\": 3\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_025",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "Remover produto (DELETE)",
+      "description": "Esperado: 200. Exclusao logica. Use por ultimo.",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/produto/{{ _.produto_id }}",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599997800,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    },
+    {
+      "_id": "req_confeitaria_026",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "[Validacao] Sem ingredientes, sem nome e preco negativo",
+      "description": "Esperado: 400 com a lista de erros.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produto",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599997700,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"categoriaId\": {{ _.categoria_id }},\n  \"ingredientesIds\": [],\n  \"nome\": \"\",\n  \"preco\": -10\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_027",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "[Validacao] Categoria inexistente",
+      "description": "Esperado: 400 (categoria inexistente ou inativa).",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produto",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599997600,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"categoriaId\": 99999,\n  \"ingredientesIds\": [\n    {{ _.ingrediente_id }}\n  ],\n  \"nome\": \"Torta\",\n  \"preco\": 40\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_028",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "[Validacao] Tipo invalido",
+      "description": "Esperado: 400 (tipo deve ser ENCOMENDA ou PRONTA).",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produto",
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1764599997500,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"categoriaId\": {{ _.categoria_id }},\n  \"ingredientesIds\": [\n    {{ _.ingrediente_id }}\n  ],\n  \"nome\": \"Torta\",\n  \"preco\": 40,\n  \"tipo\": \"OUTRO\"\n}"
+      }
+    },
+    {
+      "_id": "req_confeitaria_029",
+      "_type": "request",
+      "parentId": "fld_confeitaria_020",
+      "name": "[Validacao] Buscar id inexistente",
+      "description": "Esperado: 404.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produto/99999",
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1764599997400,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "body": {}
+    }
+  ]
+}
