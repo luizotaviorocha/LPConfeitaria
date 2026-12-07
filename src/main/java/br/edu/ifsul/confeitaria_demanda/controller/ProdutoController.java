@@ -2,6 +2,7 @@ package br.edu.ifsul.confeitaria_demanda.controller;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -105,6 +106,10 @@ public class ProdutoController {
 	}
 	
 	private Set<Ingrediente> buscarIngredientes(Set<Integer> ids) {
+		if (ids.stream().anyMatch(Objects::isNull)) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+					"id de ingrediente invalido");
+		}
 		List<Ingrediente> encontrados = this.ingredienteRepository.findAllById(ids);
 		if (encontrados.size() != ids.size() || !encontrados.stream().allMatch(Ingrediente::isAtivo)) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
