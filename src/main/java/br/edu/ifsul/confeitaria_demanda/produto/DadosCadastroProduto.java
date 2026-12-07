@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Size;
 
 public record DadosCadastroProduto(
 		@NotNull(message = "a categoria deve ser informada") Integer categoriaId,
-		@NotEmpty(message = "informe ao menos um ingrediente") Set<@NotNull(message = "id de ingrediente invalido") Integer> ingredientesIds,
+		@NotEmpty(message = "informe ao menos um ingrediente") Set<Integer> ingredientesIds,
 		@NotBlank(message = "o nome deve ser informado") @Size(max = 120, message = "o nome deve ter no maximo 120 caracteres") String nome,
 		String descricao,
 		@NotNull(message = "o preco deve ser informado") @PositiveOrZero(message = "o preco nao pode ser negativo") @Digits(integer = 7, fraction = 2, message = "o preco aceita ate 7 inteiros e 2 casas decimais") BigDecimal preco,
